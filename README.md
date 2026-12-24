@@ -4,7 +4,7 @@ Start project that integrates BabylonJS into an Angular application
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=axeljaeger/babylonjs-angular-github-starter)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli). It requires Node.js 22.22.3+, 24.15+ or 26+.
 
 ## Development server
 
@@ -39,3 +39,15 @@ ng build
 ```
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+
+## Running unit tests
+
+```bash
+ng test
+```
+
+## Deployment to GitHub Pages
+
+Every push to the default branch is tested, built and published by `.github/workflows/publish-to-pages.yml`. To enable it, open **Settings** → **Pages** in your repository and select **GitHub Actions** as the source.
+
+The workflow uses the repository name as base path, so a project created from this template needs no change. If you publish to a custom domain or to a `<user>.github.io` repository, set `--base-href "/"` in the workflow.
