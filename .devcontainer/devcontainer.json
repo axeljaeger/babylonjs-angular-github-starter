@@ -1,6 +1,6 @@
 {
   "name": "BabylonJS Angular Starter",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
   "customizations": {
     "codespaces": {
       "openFiles": ["README.md", "src/app/app.ts"]

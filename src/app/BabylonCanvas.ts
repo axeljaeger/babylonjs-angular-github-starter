@@ -21,6 +21,8 @@ const colorLookup: Record<PresetColor, Color3> = {
   blue: Color3.Blue()
 }
 
+const initialCameraPosition = new Vector3(0, 5, -10);
+
 @Directive({
   selector: 'canvas[babylonCanvas]'
 })
@@ -32,7 +34,7 @@ export class BabylonCanvas implements OnInit, OnDestroy {
 
   public engine = new Engine(this.hostRef.nativeElement, true);
   public scene = new Scene(this.engine);
-  public camera = new FreeCamera("camera1", new Vector3(0, 5, -10), this.scene);
+  public camera = new FreeCamera("camera1", initialCameraPosition.clone(), this.scene);
 
   private sphere = CreateSphere("sphere", { diameter: 2, segments: 32 }, this.scene);
   private sphereMaterial = new StandardMaterial("sphereMat", this.scene);
@@ -62,6 +64,7 @@ export class BabylonCanvas implements OnInit, OnDestroy {
   }
 
   public resetCamera() {
+    this.camera.position = initialCameraPosition.clone();
     this.camera.setTarget(Vector3.Zero());
   }
 }

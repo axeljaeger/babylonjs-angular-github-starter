@@ -14,6 +14,7 @@ describe('Sidebar', () => {
 
     fixture = TestBed.createComponent(Sidebar);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('color', 'red');
     await fixture.whenStable();
   });
 
