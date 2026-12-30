@@ -1,2 +1,2 @@
-<canvas babylonCanvas [(color)]="color"></canvas>
-<details sidebar [fps]="fps()" (resetCamera)="babylon().resetCamera()" [(color)]="color" open></details>
+<canvas babylonCanvas #babylon="babylonCanvas" [color]="color()"></canvas>
+<details sidebar open [(color)]="color" [fps]="babylon.fps()" (resetCamera)="babylon.resetCamera()"></details>
