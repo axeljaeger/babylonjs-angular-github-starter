@@ -8,7 +8,7 @@ import {
   type OnInit,
   signal,
 } from '@angular/core';
-import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera';
+import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera';
 import { Engine } from '@babylonjs/core/Engines/engine';
 import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
@@ -18,8 +18,6 @@ import { CreateGround } from '@babylonjs/core/Meshes/Builders/groundBuilder';
 import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
 import { Scene } from '@babylonjs/core/scene';
 import type { ColorPreset } from './sidebar/sidebar';
-
-const initialCameraPosition = new Vector3(0, 5, -10);
 
 const colorLookup: Record<ColorPreset, Color3> = {
   red: Color3.Red(),
@@ -43,9 +41,13 @@ export class BabylonCanvas implements OnInit, OnDestroy {
 
   private readonly engine = new Engine(this.canvas, true);
   private readonly scene = new Scene(this.engine);
-  private readonly camera = new FreeCamera(
+  // Orbits the center of the sphere
+  private readonly camera = new ArcRotateCamera(
     'camera',
-    initialCameraPosition.clone(),
+    -Math.PI / 2,
+    Math.PI / 3,
+    10,
+    new Vector3(0, 1, 0),
     this.scene,
   );
   private readonly sphereMaterial = new StandardMaterial(
@@ -66,7 +68,7 @@ export class BabylonCanvas implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.camera.setTarget(Vector3.Zero());
+    this.camera.storeState();
     this.camera.attachControl(this.canvas, true);
 
     const light = new HemisphericLight(
@@ -101,7 +103,6 @@ export class BabylonCanvas implements OnInit, OnDestroy {
   }
 
   public resetCamera(): void {
-    this.camera.position = initialCameraPosition.clone();
-    this.camera.setTarget(Vector3.Zero());
+    this.camera.restoreState();
   }
 }
