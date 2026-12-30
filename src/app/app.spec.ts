@@ -1,11 +1,30 @@
+import { Directive, model } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
+import { BabylonCanvas } from './BabylonCanvas';
+import type { PresetColor } from './sidebar/sidebar';
+
+// jsdom has no WebGL, so the tests replace the directive that creates the engine
+@Directive({
+  selector: 'canvas[babylonCanvas]',
+  providers: [{ provide: BabylonCanvas, useExisting: BabylonCanvasStub }],
+})
+class BabylonCanvasStub {
+  public readonly color = model.required<PresetColor>();
+  public readonly engine = { getFps: () => 60 };
+  public readonly resetCamera = vi.fn();
+}
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-    }).compileComponents();
+    })
+      .overrideComponent(App, {
+        remove: { imports: [BabylonCanvas] },
+        add: { imports: [BabylonCanvasStub] },
+      })
+      .compileComponents();
   });
 
   it('should create the app', () => {
@@ -18,6 +37,15 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, babylonjs-angular-github-starter');
+    expect(compiled.querySelector('summary')?.textContent).toContain('Angular + BabylonJS');
+  });
+
+  it('should reset the camera', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    compiled.querySelector('button')?.click();
+    const canvas = fixture.debugElement.query((el) => el.name === 'canvas');
+    expect(canvas.injector.get(BabylonCanvasStub).resetCamera).toHaveBeenCalledOnce();
   });
 });
